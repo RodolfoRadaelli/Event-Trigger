@@ -27,4 +27,16 @@ public class EventServiceImpl implements EventService {
 		rabbitTemplate.convertAndSend("audit.exchange", "audit.routing.key", event);
 		System.out.println("Evento: " + event.getId() + event.getDescription());
 	}
+
+	@Override
+	public EventDto createMessage(String description, Eventtype type) {
+		EventDto event = EventDto.builder()
+				.id(UUID.randomUUID().toString())
+				.type(type)
+				.description(description)
+				.date(LocalDateTime.now().toString())
+				.build();
+
+		return event;
+	}
 }

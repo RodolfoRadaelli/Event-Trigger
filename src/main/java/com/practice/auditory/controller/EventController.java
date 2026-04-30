@@ -4,7 +4,9 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import com.practice.auditory.service.EventService;
 import com.practice.auditory.entity.Eventtype;
+import com.practice.auditory.entity.EventDto;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.http.ResponseEntity;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.Operation;
@@ -38,6 +40,13 @@ public class EventController {
 	public ResponseEntity<String> updateEvent() {
 		eventService.sendEvent("Prueba de MVP", Eventtype.EDIT);
 		return ResponseEntity.ok("Evento disparado correctamente.");
+	}
+
+	@Operation(summary = "Crea un mensaje y lo devuelve", description = "Crea un mensaje y lo sirve por http")
+	@GetMapping("/")
+	public ResponseEntity<EventDto> getMessage() {
+		EventDto mensaje = eventService.createMessage("prueba de MVP", Eventtype.EDIT);
+		return ResponseEntity.ok(mensaje);
 	}
 
 }
